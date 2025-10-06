@@ -150,6 +150,16 @@ class _AttendanceManagementScreenState
           _filteredStudentsData = combinedData;
           _isLoading = false;
         });
+
+        final presentCount = combinedData.where((s) => s['status'] == 'present').length;
+        final absentCount = combinedData.where((s) => s['status'] == 'absent').length;
+        final totalStudents = combinedData.length;
+
+        await SupabaseService.updateAttendanceSummary(
+          presentCount: presentCount,
+          absentCount: absentCount,
+          totalStudents: totalStudents,
+        );
       }
     } catch (e) {
       if (mounted) {

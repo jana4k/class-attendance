@@ -11,4 +11,22 @@ class SupabaseService {static const String _url = 'https://sxtejkwxnuxkomrdxhvf.
       anonKey: _key,
     );
   }
+
+  static Future<void> updateAttendanceSummary({
+    required int presentCount,
+    required int absentCount,
+    required int totalStudents,
+  }) async {
+    try {
+      await client.from('attendance_summary').update({
+        'present': presentCount,
+        'absent': absentCount,
+        'total_strength': totalStudents,
+        'updated_at': DateTime.now().toIso8601String(),
+      }).eq('id', 1);
+    } catch (e) {
+      // Handle error appropriately
+      print('Error updating attendance summary: $e');
+    }
+  }
 }
